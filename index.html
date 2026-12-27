@@ -61,13 +61,15 @@ aside h1{animation:wob .84s infinite alternate ease-in-out}#chat{animation:wob2 
 .card:hover{background:#d9f3ff}
 .card canvas{width:100%;aspect-ratio:16/10;border-radius:9px;display:block}
 .card strong{display:block;font:400 16px/1.15 Anton,Impact,sans-serif;margin-bottom:4px}
+#kd{position:absolute;left:6px;top:31%;z-index:2;width:clamp(100px,27%,132px);aspect-ratio:1/1.2;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;display:none}
+#kd.on{display:block}#kd canvas{width:100%;height:100%;display:block}
 #pop .box{position:relative;background:#fff;border:5px solid var(--k);border-radius:18px;padding:58px 18px 20px;display:grid;gap:14px;justify-items:center;width:100%}
 #pop{background:#160b2ebb}
 #x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:3px solid var(--k);border-radius:10px;background:#ddd;color:var(--k);font-size:20px;cursor:pointer;transition:transform .12s}
 #ad{background:#0fb5ae;color:#fff}#ad p{font-size:18px;color:var(--k);font-weight:800}
 #adc{width:80%;aspect-ratio:1}
 #quitb{position:absolute;right:12px;top:62px;z-index:2;min-width:44px;height:44px;border:3px solid var(--k);border-radius:12px;background:#fff;color:var(--k);font-size:17px;padding:0 10px;cursor:pointer;transition:transform .16s}
-#like{position:absolute;left:10px;bottom:35%;z-index:2;border:4px solid var(--k);border-radius:14px;background:var(--b);color:#fff;font-size:18px;padding:8px 12px;min-height:48px;cursor:pointer;display:none}
+#like{position:absolute;right:10px;bottom:35%;z-index:2;border:4px solid var(--k);border-radius:14px;background:var(--b);color:#fff;font-size:18px;padding:8px 12px;min-height:48px;cursor:pointer;display:none}
 #like.on{display:block;animation:pulse .3s infinite alternate}
 #note{position:absolute;left:12px;right:84px;top:84px;z-index:2;background:#fff;border:3px solid var(--k);border-radius:14px;padding:7px 11px;font-size:13px;line-height:1.3;pointer-events:none;opacity:0;transform:translateY(-20px);transition:.25s}
 #note.on{opacity:1;transform:none}#note b{display:block;font-weight:800}
@@ -79,20 +81,26 @@ aside h1{animation:wob .84s infinite alternate ease-in-out}#chat{animation:wob2 
 #over dl{margin:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #over dl div{background:#fff;border:3px solid var(--k);border-radius:12px;padding:8px}
 #over dt{font-size:14px}#over dd{margin:0;font:400 28px/1.15 Anton,Impact,sans-serif}
-@media(max-width:1020px){aside{display:none}main{grid-template-columns:minmax(0,1fr)}}
+#cf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+#ci{border:4px solid var(--k);border-radius:14px;background:#fff;color:var(--k);font:500 16px Rubik,sans-serif;padding:9px 12px;min-height:48px;width:100%}#ci:focus-visible{outline:4px solid var(--b)}
+#cs{border:4px solid var(--k);border-radius:14px;background:var(--b);color:#fff;font-size:18px;padding:0 14px;cursor:pointer}
+#cn{margin:8px 0 0;font-size:13px;background:#fff;border-radius:8px;padding:4px 10px}#chat p.me{background:#d9f3ff;border-radius:8px;padding:3px 8px}
+#ochat{display:none;position:absolute;right:10px;top:27%;width:36%;z-index:1;pointer-events:none;font-size:13px;line-height:1.25;color:#fff;-webkit-text-stroke:3.5px var(--k);paint-order:stroke fill;font-weight:800}#ochat p{margin:0 0 4px;overflow-wrap:anywhere}#ochat b{color:#ffe100}
+@media(max-width:1020px){aside:not(#side){display:none}main{grid-template-columns:auto minmax(170px,320px);justify-content:center;gap:20px;padding:12px 16px}#phone{max-width:calc(100vw - 232px)}}
+@media(max-width:679px){#side{display:none}#ochat{display:block}main{grid-template-columns:minmax(0,1fr)}#phone{max-width:100%}}
 @media(max-width:520px){main{padding:0}#phone{width:100%;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <main>
 <aside><h1>Do not click this banana</h1>
-<ul><li><b>Steer:</b> drag, move the mouse, or use the arrow keys.</li><li><b>Gates:</b> bigger number, more banana.</li><li><b>Asterisk*:</b> the gate is lying to you.</li><li><b>Boss:</b> tap or hit space like you owe it money.</li><li><b>Homework:</b> raises your IQ. Avoid.</li><li><b>Red circle:</b> click it. It is important.</li><li><b>Crates:</b> smash everything. Never stop.</li><li><b>Guns:</b> the bananas have them now.</li></ul><canvas id="upc" width="640" height="400" aria-hidden="true"></canvas><p id="upt"></p><p id="upv"></p></aside>
+<ul><li><b>Steer:</b> drag, move the mouse, or use the arrow keys.</li><li><b>Gates:</b> bigger number, more banana.</li><li><b>Asterisk*:</b> the gate is lying to you.</li><li><b>Boss:</b> tap or hit space like you owe it money.</li><li><b>Homework:</b> raises your IQ. Avoid.</li><li><b>Red circle:</b> click it. It is important.</li><li><b>Crates:</b> smash everything. Never stop.</li><li><b>Guns:</b> the bananas have them now.</li><li><b>Kevin:</b> click him. Number goes up.</li></ul><canvas id="upc" width="640" height="400" aria-hidden="true"></canvas><p id="upt"></p><p id="upv"></p></aside>
 <div id="phone">
 <canvas id="g" aria-label="Banana crowd runner game"></canvas><canvas id="s" aria-hidden="true"></canvas>
 <div id="hud"><div>IQ<b id="iq">100</b></div><div>Aura<b id="au">0</b></div><div>Level<b id="lv">1</b></div><span></span>
 <button id="mute" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="wav" d="M16 7v10c4-2 4-8 0-10z"/></svg></button>
 <button id="pz" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></div>
-<button id="quitb">Quit</button><button id="like">Smash like</button><div id="note" aria-hidden="true"></div>
+<button id="quitb">Quit</button><button id="like">Smash like</button><button id="kd" aria-label="Pet Kevin"><canvas id="kc" width="260" height="312"></canvas></button><div id="ochat" aria-hidden="true"></div><div id="note" aria-hidden="true"></div>
 <div id="cap" aria-hidden="true"></div>
 <div class="ov on" id="menu"><h2>Do not click this banana</h2><button id="mb" aria-label="Click the banana"><canvas id="mc" width="600" height="600"></canvas></button><button class="go" id="start">Click the banana</button><p id="rec">99% of people cannot reach level 5. We asked nobody.</p></div>
 <div class="ov fill" id="pick"><h2 id="pt">You will not believe level 2</h2><p id="pk"></p><div id="cards"></div></div>
@@ -102,7 +110,7 @@ aside h1{animation:wob .84s infinite alternate ease-in-out}#chat{animation:wob2 
 <div class="ov" id="pause"><h2 style="color:#fff;-webkit-text-stroke:9px var(--k);paint-order:stroke fill">Attention span lost</h2><p>The bananas are waiting. They have no concept of time.</p><button class="go" id="res">Keep rotting</button><button class="go alt" id="pq">Quit</button></div>
 <div class="ov" id="quit"><canvas id="qc" width="400" height="400"></canvas><h2 id="qh"></h2><p id="qp"></p><div id="qa"></div><small>Closing the tab works too. We are choosing not to think about it.</small></div>
 </div>
-<aside><div id="chat" aria-label="Pretend live chat"></div></aside>
+<aside id="side"><div id="chat" aria-label="Pretend live chat"></div><form id="cf"><input id="ci" maxlength="80" autocomplete="off" aria-label="Say something to the pretend chat" placeholder="Say something"><button id="cs">Send</button></form><p id="cn">Everyone in here is made up. Only you can see what you type.</p></aside>
 </main>
 <script>
 {
@@ -370,6 +378,13 @@ function troupe(dt){if(G.auto||(G.st!=='run'&&G.st!=='boss')){return}if(!cats.on
  if(cats.on==='ring')for(let i=0;i<8;i++){const a=i/8*TAU+t*1.6;cat(F(i),W*(.5+Math.cos(a)*.42),H*(.24+Math.sin(a)*.075),H*.115*e,i*.125)}}
 /* bulbs run around the edge */
 function bulbs(){if(calm||G.auto)return;const N=22,k=G.t*3|0;for(let i=0;i<N;i++){for(const x of[5,W-5]){g.fillStyle=FC[(i+k)%5];g.beginPath();g.arc(x,(i+.5)*H/N,3.2+2*BP,0,TAU);g.fill()}}}
+/* Kevin: click him, the number goes up. Saved in this browser. */
+const kv={n:0,f:[],hap:0,sq:0,t:0};try{kv.n=Math.floor(JSON.parse(localStorage.kevin||'{}').n)||0}catch{}
+function pet(){kv.n++;kv.hap=1.1;kv.sq=1;if(kv.f.length<16)kv.f.push({x:R(),t:0});try{localStorage.kevin=JSON.stringify({n:kv.n})}catch{}play('plip',kv.n);G.aura+=25;if(G.st==='boss')tap();else combo();if(kv.n===10||kv.n%100===0){play('meow');speak('Kevin is happy');chat('KEVIN GOT '+kv.n+' PETS');say('KEVIN: '+kv.n+' PETS')}}
+$('kd').onclick=pet;
+function kevin(dt){const on=!G.auto&&(G.st==='run'||G.st==='boss');$('kd').className=on?'on':'';if(!on)return;kv.t+=dt;kv.hap-=dt;kv.sq*=.86**(dt*60);for(const f of kv.f)f.t+=dt;kv.f=kv.f.filter(f=>f.t<.7);
+ const c=$('kc').getContext('2d'),q=calm?0:kv.sq*.17,h=215;c.clearRect(0,0,260,312);c.save();c.translate(130,304);c.scale(1+q,1-q);if(kv.hap>0)c.drawImage(catArt(0,calm?2:(kv.t*19|0)%12),-h*.547,-h*1.053,h*1.094,h*1.094);else c.drawImage(art('kit'),-h*.592,-h*1.077,h*1.185,h*1.185);c.restore();
+ txt(c,''+kv.n,130,40,62*(1+.18*kv.sq),'rb',K,240);for(const f of kv.f)txt(c,'+1',40+f.x*180,190-f.t*150,34,'#fff')}
 /* the jackpot bar: always spinning, costs nothing, means nothing */
 const JK=['kit','ban','0','1','mom'],jp={t:0,r:[0,1,2,3,4],win:0,m:'SPINNING'};
 function jackpot(dt,w,h){sc.fillStyle=jp.win>0?'#f5121d':K;sc.fillRect(0,0,w,h);const go=G.st==='run'||G.st==='boss';if(go)jp.t+=dt;if(jp.win>0)jp.win-=dt;if(jp.t>2.6){jp.t=0;const hit=R()<.2,c=R()*5|0;jp.next=[0,1,2,3,4].map(()=>hit?c:R()*5|0);if(!hit&&jp.next.every(x=>x===jp.next[0]))jp.next[4]=(jp.next[4]+1)%5;jp.hit=hit;jp.done=0}
@@ -466,13 +481,17 @@ function extras(dt){const on=G.st==='run'&&!G.auto;$('quitb').style.display=on||
  nt-=dt;if(nt<=0){const o=$('note');if(o.className){o.className='';nt=Math.max(.7,2.6-G.tier*.5)}else{const[a,t]=pickOf(NOTES),q=document.createElement('b');q.textContent=a;o.replaceChildren(q,t);o.className='on';nt=1.7}}}
 $('mute').onclick=()=>{muted=!muted;if(muted)hush();if(out)out.gain.value=muted?0:.32;$('wav').style.display=muted?'none':'';$('mute').setAttribute('aria-pressed',muted)};
 addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>document.hidden&&pause());
-const aim=e=>{if(G.auto)return;const r=$('g').getBoundingClientRect();G.mx=cl((e.clientX-r.left-W/2)/(W*.46),-.85,.85);G.ptr=true;G.tx=G.mx*dir()};
+const aim=e=>{if(G.auto||e.target.closest?.('#kd'))return;const r=$('g').getBoundingClientRect();G.mx=cl((e.clientX-r.left-W/2)/(W*.46),-.85,.85);G.ptr=true;G.tx=G.mx*dir()};
 addEventListener('pointermove',aim);$('phone').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;aim(e);const q=$('g').getBoundingClientRect();tap(e.clientX-q.left,e.clientY-q.top);if(e.target===$('s')){play('squish');G.aura+=10}});
-addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=1;if((k===' '||k==='Enter')&&G.st==='boss'){e.preventDefault();if(!e.repeat)tap()}if(k==='p'||k==='Escape')G.st==='pause'?resume():pause();if(k.startsWith('Arrow')&&G.st==='run')e.preventDefault()});
+addEventListener('keydown',e=>{if(e.target===$('ci'))return;const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=1;if((k===' '||k==='Enter')&&G.st==='boss'){e.preventDefault();if(!e.repeat)tap()}if(k==='p'||k==='Escape')G.st==='pause'?resume():pause();if(k.startsWith('Arrow')&&G.st==='run')e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=0});
 
 /* ---------- chat + captions + loop ---------- */
-const chat=m=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=pickOf(NAMES)+' ';b.style.color=pickOf(['#c4006a','#0060c0','#6a1fd0','#a84600']);p.append(b,m||pickOf(SAY));$('chat').append(p);if($('chat').children.length>22)$('chat').firstChild.remove()};for(let i=0;i<14;i++)chat();setInterval(()=>chat(),380);const upNext=()=>{bait($('upc').getContext('2d'),R()*8|0,pickOf(['HE KNEW','GONE WRONG','NOT FAKE','WHY???','DELETED SOON']));$('upt').textContent=headline();$('upv').textContent=views()};upNext();setInterval(upNext,4500);
+const chat=(m,who)=>{const n=who||pickOf(NAMES),t=m||pickOf(SAY);for(const[box,max]of[[$('chat'),26],[$('ochat'),5]]){if(box.id==='ochat'&&!who&&!m&&R()<.5)continue;const p=document.createElement('p'),b=document.createElement('b');b.textContent=n+' ';if(box.id==='chat')b.style.color=pickOf(['#c4006a','#0060c0','#6a1fd0','#a84600']);if(who==='you')p.className='me';p.append(b,t);box.append(p);if(box.children.length>max)box.firstChild.remove()}};
+/* you can talk to them. nothing leaves the page. */
+const RE=[[/kevin|cat|kitten/i,['KEVIN MENTIONED','say hi to Kevin from me','Kevin read that. he is thinking about it']],[/\?/,['great question. no','ask the fridge','yes but only on Tuesday']],[/hi|hello|hey|yo\b/i,['who said that','hello new banana','hi. do you have bread']],[/quit|leave|bye/i,['nobody leaves','your mom is in this chat','LOL he thinks he can quit']],[/67|six/i,['SIX SEVENNNN','67 67 67']],[/./,['true','bro typed that with his whole brain','this is the smartest thing said here','screenshotting this','W message','I read this out loud on the bus','ok but have you tried soup']]];
+$('cf').onsubmit=e=>{e.preventDefault();const t=$('ci').value.trim();if(!t)return;$('ci').value='';chat(t,'you');const a=[...RE.find(x=>x[0].test(t))[1]].sort(()=>R()-.5);a.slice(0,2).forEach((m,i)=>setTimeout(()=>chat(m),500+i*700))};
+for(let i=0;i<14;i++)chat();setInterval(()=>chat(),700);const upNext=()=>{bait($('upc').getContext('2d'),R()*8|0,pickOf(['HE KNEW','GONE WRONG','NOT FAKE','WHY???','DELETED SOON']));$('upt').textContent=headline();$('upv').textContent=views()};upNext();setInterval(upNext,4500);
 const RB=[...document.querySelectorAll('.ov h2,aside h1,#upt,#cap')];
 function rainbow(el){const t=el.textContent;if(!t){el.removeAttribute('data-t');return}if(el.dataset.t===t&&el.firstElementChild)return;el.dataset.t=t;el.classList.add('rb');if(el.id!=='cap')el.setAttribute('aria-label',t);el.replaceChildren(...[...t].map(ch=>{const q=document.createElement('span');q.textContent=ch;return q}));tint(el)}
 const tint=el=>{const h=calm?0:performance.now()*.17;[...el.children].forEach((q,i)=>q.style.color=`hsl(${(((i*30-h)%360)+360)%360|0} 98% 64%)`)};
@@ -488,7 +507,7 @@ let wq=0;const warm=()=>{if(wq<CAST.length)art(CAST[wq]);else if(wq<CAST.length+
 if(best.iq<100)$('rec').textContent=`Your lowest IQ is ${best.iq}, at level ${best.lv}. Doctors are taking notes.`;
 G.parts=[];G.toast=[];build();
 let last=performance.now();
-function loop(t){govern((t-last)/1000);let dt=Math.min(.05,(t-last)/1000);last=t;if(G.hs>0){G.hs-=dt;dt*=.25}const frozen=G.st==='pause'||G.st==='pop'||G.st==='ad'||G.st==='quit';if(!frozen)upd(dt);extras(dt);draw();g.setTransform(D,0,0,D,0,0);troupe(dt);bulbs();facecam();brainbar();strip(dt);wall(dt);
+function loop(t){govern((t-last)/1000);let dt=Math.min(.05,(t-last)/1000);last=t;if(G.hs>0){G.hs-=dt;dt*=.25}const frozen=G.st==='pause'||G.st==='pop'||G.st==='ad'||G.st==='quit';if(!frozen)upd(dt);extras(dt);draw();g.setTransform(D,0,0,D,0,0);troupe(dt);bulbs();facecam();brainbar();kevin(dt);strip(dt);wall(dt);
  const talk=G.st==='run'||G.st==='boss';if(talk){wt+=dt;if(wt>.3-G.tier*.03){wt=0;wi=(wi+1)%STORY.length;$('cap').textContent=STORY[wi]==='.'?'':STORY[wi];if(!calm)$('cap').style.transform=`rotate(${(R()-.5)*10}deg) scale(${.95+R()*.35})`}}else $('cap').textContent='';requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
